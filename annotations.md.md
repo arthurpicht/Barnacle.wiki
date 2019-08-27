@@ -2,12 +2,25 @@
 
 ## @Barnacle
 
-* **parameters**: none
-* **localization**: class, field
-* **semantics**: Marks fields and classes to be mapped by Barnacle. Fields and classes without that annotation will be ignored by Barnacle.
+* **Parameters**: none
+* **Location**: class, field
+* **Function**: Marks fields and classes to be mapped by Barnacle. Fields and classes without that annotation will be ignored by Barnacle.
 
 ## @Tablename
 
-* **parameters**: value
-* **localisation**: class
-* **semantics**: Specifies tablename for given VOB-class. Usage is mandatory. If not set, classname is used as                       tablename.
+* **Parameters**: value
+* **Location**: class
+* **Function**: Specifies table name for given VOB-class. Usage is mandatory. If not set, classname is used as                       tablename.
+
+## @Columnname
+
+* **Parameters**: value
+* **Location**:	field
+* **Function**: Specifies column name for given field. Usage is mandatory. If not set, column name is set as field name.
+
+## @PrimaryKey
+* **Parameters**: none
+* **Localisation**: field
+* **Function**: Marks field as primary key field. Can be used to annotate multiple fields in order to define surrogate /composed primary key.
+
+
