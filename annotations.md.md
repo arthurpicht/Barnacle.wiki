@@ -4,7 +4,7 @@
 
 * **Parameters**: none
 * **Location**: class, field
-* **Function**: Marks fields and classes to be mapped by Barnacle. Fields and classes without that annotation will be ignored by Barnacle.
+* **Function**: Marks fields and classes to be mapped by Barnacle. Fields and classes without that annotation will be ignored.
 
 ## @Tablename
 
