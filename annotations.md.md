@@ -10,7 +10,7 @@
 
 * **Parameters**: value
 * **Location**: class
-* **Function**: Specifies table name for given VOB-class. Usage is mandatory. If not set, classname is used as                       tablename.
+* **Function**: Specifies table name for given VOF-class. Usage is mandatory. If not set, class name is used as                       table name.
 
 ## @Columnname
 
