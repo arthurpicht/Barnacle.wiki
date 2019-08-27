@@ -1,1 +1,3 @@
 # Barnacle
+
+* [Annotations](annotations.md)
