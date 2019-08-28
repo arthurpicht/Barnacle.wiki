@@ -38,7 +38,7 @@
 
 ## @ForeignKey
 
-* **Parameter**:
+* **Parameters**:
     * referenceTableName: table name of referenced entity (mandatory)
     * referenceColumnName: column name of referenced entity (mandatory)
     * foreignKeyName: name of foreign key constraint (optional)
@@ -57,30 +57,27 @@
     * Each entity can contain zero, one or mulitple foreign key	definitions.
     * A field can possibly be part of different foreign key definitions. If so, the field should be annotated for each  fk definition. Multiple annotations of a given field is	syntactically not possible though. Instead, each parameter of annotation element @ForeignKey is defined as an array.
 
-annotation:		@VobFactory
-parameters:		none
-localisation:	class
-semantics:		Defines related value object to contain a VOB factory
-				method. Referenced VOB-object must exist, otherwise
-				generated code contains compile errors.
+## @VobFactory
 
+* **Location**: class
+* **Parameters**: none
+* **Function**: Determines creation of a VOB factory method for related value object. Referenced VOB must exist, if not generated code will contain compile errors.
+
+## @Default
+
+* **Location**: field
+* **Parameters**: value
+* **Function**: Specifies a default value for selected column.
 				
-annotation:		@Default
-parameters:		value
-semantics:		Defines a default value for the intended column.
-				
-annotation:		@Type
-parameters:		type: 	Type
-				para1:	parameter 1 for type, empty string means
-						not defined (as default).
-				para2:	dito
-localisation:	field
-semantics:		When not used, java field type is automatically mapped to
-				SQL-Type. Alternatively @Type can be used to define the
-				type, e.g. (type="decimal", para1="5", para2="2")
-				Warning: custom types (typed defined by @Type) are not
-				checked for syntactically correctness. Syntax errors will
-				lead to generator crashes as a result of SQL-Exceptions.
+## @Type
+
+* **Location**: field
+* **Parameters**:
+    * type: Type
+    * para1: parameter 1 for type, empty string means not defined (as default).
+    * para2: dito
+* **Function**: When not used, java field type is automatically mapped to SQL-Type. Alternatively @Type can be used to define the type, e.g. (type="decimal", para1="5", para2="2")    
+Warning: custom types (typed defined by @Type) are not checked for syntactically correctness. Syntax errors will lead to generator crashes as a result of SQL-Exceptions.
 	
 				
 
