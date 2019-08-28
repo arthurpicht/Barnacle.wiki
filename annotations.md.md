@@ -61,7 +61,7 @@
 
 * **Location**: class
 * **Parameters**: none
-* **Function**: Determines creation of a VOB factory method for related value object. Referenced VOB must exist, if not generated code will contain compile errors.
+* **Function**: Determines creation of a VOB factory method for related value object. Referenced VOB must exist. If not, generated code will contain compile errors.
 
 ## @Default
 
