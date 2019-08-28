@@ -19,20 +19,43 @@
 * **Function**: Specifies column name for given field. Usage is mandatory. If not set, column name is set as field name.
 
 ## @PrimaryKey
+
 * **Parameters**: none
 * **Location**: field
 * **Function**: Marks field as primary key field. Can be used to annotate multiple fields in order to define surrogate /composed primary key.
 
 ## @NotNull
+
 * **Parameters**: none
 * **Location**: field
 * **Function**: Annotates field as *not null* in database.				
 
 ## @Unique
+
 * **Parameters**: indexName
 * **Location**:	field
 * **Function**: Marks annotated field as constrained by a unique key. If parameter *indexName* is not specified, the index name will be set as column name by default. Defining the same index name for different fields will lead to one unique index, containing all fields referenced by this name. Multiple unique indices can be defined for one intended table.
 
+## @ForeignKey
+
+* **Parameter**:
+    * referenceTableName: table name of referenced entity (mandatory)
+    * referenceColumnName: column name of referenced entity (mandatory)
+    * foreignKeyName: name of foreign key constraint (optional)
+    * onDeleteCascade: adds 'on delete cascade' option to foreign key when set to true (optional, default is false)
+    * onUpdateCascade: adds 'on update cascade' option to foreign key when set to true (optional, default is false)
+    * getEntityMethod: determines wheather to generate a method in value object to get referenced entity (optional, default is false)
+    * setEntityMethod: determines wheather to generate a method in value object to set referenced entity (optional, default is false, functionality not implemented yet)
+    * entityMethodName: name of getter and setter name. "get" respectively "set" is added from left accordingly (optional, default is "get|set{VoClass}By{fk-name}"
+    * getReferenceEntityMethod:	determines wheather to generate a method in referenced value object to get referencing entities (optional, default is false) 
+    * setReferenceEntityMethod: determines wheather to generate a method in referenced value object to set referencing entities (optional, defautl is false, not implemented yet)
+    * referenceEntityMethodName: see entityMethodName
+* **Location**: field
+* **Function**:	Defines foreign keys (FKs). 
+    * FKs can be defined based on one or multiple fields. If FK is defined based on multiple fields, all fields must be annotated, using identical definitions for parameter 'foreignKeyName'. All other annotation parameters for that fields, that do not contain default values must be defined indentical.
+    * Referenced fields must be primary key fields.
+    * Each entity can contain zero, one or mulitple foreign key	definitions.
+    * A field can possibly be part of different foreign key definitions. If so, the field should be annotated for each  fk definition. Multiple annotations of a given field is	syntactically not possible though. Instead, each parameter of annotation element @ForeignKey is defined as an array.
 
 annotation:		@VobFactory
 parameters:		none
@@ -60,49 +83,7 @@ semantics:		When not used, java field type is automatically mapped to
 				lead to generator crashes as a result of SQL-Exceptions.
 	
 				
-annotation:		@ForeignKey
-parameter:		referenceTableName:		table name of referenced entity
-					(mandatory)
-				referenceColumnName:	column name of referenced entity
-					(mandatory)
-				foreignKeyName:			name of foreign key constraint
-					(optional)
-				onDeleteCascade:		adds 'on delete cascade' option to
-					foreign key when set to true (optional, default is false)
-				onUpdateCascade:		adds 'on update cascade' option to
-					foreign key when set to true (optional, default is false)
-				getEntityMethod:		determines wheather to generate a
-					method in value object to get referenced entity (optional,
-					default is false)
-				setEntityMethod:		determines wheather to generate a
-					method in value object to set referenced entity (optional,
-					default is false, functionality not implemented yet)
-				entityMethodName:		name of getter and setter name. "get"
-					respectively "set" is added from left accordingly (optional,
-					default is "get|set{VoClass}By{fk-name}"
-				getReferenceEntityMethod:	determines wheather to generate a
-					method in referenced value object to get referencing 
-					entities (optional, default is false)
-				setReferenceEntityMethod: 	determines wheather to generate a
-					method in referenced value object to set referencing
-					entities (optional, defautl is false, not implemented yet)
-				referenceEntityMethodName: see entityMethodName
-localisation:	field
-semantics:		Defines foreign keys (FKs). 
-				* FKs can be defined based on one or multiple fields. 
-				If FK is defined based on multiple fields, all
-				fields must be annotated, using identical definitions for
-				parameter 'foreignKeyName'. All other annotation parameters for 
-				that fields, that do not contain default values must be defined 
-				indentical.
-				* Referenced fields must be primary key fields.
-				* Each entity can contain zero, one or mulitple foreign key
-				definitions.
-				* A field can possibly be part of different foreign key
-				definitions. If so, the field should be annotated for each
-				fk definition. Multiple annotations of a given field is
-				syntactically not possible though. Instead, each parameter
-				of annotation element @ForeignKey is defined as an array.
+
 				
 				
 					 
