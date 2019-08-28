@@ -20,8 +20,19 @@
 
 ## @PrimaryKey
 * **Parameters**: none
-* **Localisation**: field
+* **Location**: field
 * **Function**: Marks field as primary key field. Can be used to annotate multiple fields in order to define surrogate /composed primary key.
+
+## @NotNull
+* **Parameters**: none
+* **Location**: field
+* **Function**: Annotates field as *not null* in database.				
+
+## @Unique
+* **Parameters**: indexName
+* **Location**:	field
+* **Function**: Marks annotated field as constrained by a unique key. If parameter *indexName* is not specified, the index name will be set as column name by default. Defining the same index name for different fields will lead to one unique index, containing all fields referenced by this name. Multiple unique indices can be defined for one intended table.
+
 
 annotation:		@VobFactory
 parameters:		none
@@ -30,10 +41,6 @@ semantics:		Defines related value object to contain a VOB factory
 				method. Referenced VOB-object must exist, otherwise
 				generated code contains compile errors.
 
-annotation:		@NotNull
-parameters:		none
-localisation:	field
-semantics:		Annotates field as 'not null' in database.				
 				
 annotation:		@Default
 parameters:		value
@@ -52,15 +59,6 @@ semantics:		When not used, java field type is automatically mapped to
 				checked for syntactically correctness. Syntax errors will
 				lead to generator crashes as a result of SQL-Exceptions.
 	
-annotation:		@Unique
-parameters:		indexName
-localisation:	field
-semantics:		Defines annotated field as constrained by a unique key.
-				If parameter indexName is not given, the index name will 
-				be set as column name. Defining the same index name
-				for different fields will lead to one unique index, 
-				containing all fields referenced by this name. Muliple
-				unique indices can be definied for one intended table.
 				
 annotation:		@ForeignKey
 parameter:		referenceTableName:		table name of referenced entity
